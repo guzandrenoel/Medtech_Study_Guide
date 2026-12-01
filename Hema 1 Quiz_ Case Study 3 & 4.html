@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hema 1 Quiz</title>
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--tx:#1d1d1b;--mut:#6b6a66;--bd:#dcdad4;--ac:#2f5fd0;--ok:#1e8a4c;--okb:#e3f5ea;--no:#c23a3a;--nob:#fbe7e7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171717;--card:#222;--tx:#eee;--mut:#a09f9a;--bd:#3a3a38;--ac:#7ea2ff;--ok:#5fd08c;--okb:#16301f;--no:#ff8080;--nob:#3a1d1d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 12px}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.q{font-size:16px;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1.5px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:8px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.opt:active{border-color:var(--ac)}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:14px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;margin-top:12px;width:100%;cursor:pointer}
+.big{font-size:40px;font-weight:700;text-align:center;margin:8px 0}
+ul{padding-left:18px;font-size:14px}
+</style></head><body><main>
+<h1>Hema 1 Quiz: Case Study 3 &amp; 4</h1>
+<div class="bar"><i id="p"></i></div>
+<div class="meta"><span id="n"></span><span id="s"></span></div>
+<div class="card" id="c"></div>
+</main>
+<script>
+// [ANSWER, clue, why, wrong1, wrong2, wrong3]
+const D=[
+["CML","35F, fatigue, early satiety, spleen 2 cm below margin. WBC 15 with left shift, basophils 5%, LAP low.","BCR::ABL1 t(9;22) plus basophilia and low LAP.","LEUKEMOID REACTION","CLL","AML"],
+["LEUKEMOID REACTION","WBC 53 with left shift, toxic granulation, Döhle bodies. NAP 316, BCR::ABL1 negative. Brain abscess, WBC back to 8 in 4 days.","High LAP/NAP plus infection and negative BCR::ABL1.","CML","HAIRY CELL LEUKEMIA","B-ALL"],
+["AML WITH INV(16)","51M, gum bleeding and hypertrophy. WBC 42.8, 43% blasts, Auer rods, abnormal eosinophils, MPO+, CBFB::MYH11, DIC signs.","Auer rods, MPO+ and CBFB::MYH11 define AML inv(16).","B-ALL","CML","BURKITT LYMPHOMA"],
+["B-ALL","25F, TLC 215 with 90% blasts, high LDH and uric acid. TdT+, CD19+, CD10+, CD22+, surface Ig negative.","TdT with CD19/CD10/CD22 and no sIg = precursor B lymphoblasts.","AML","BURKITT LYMPHOMA","CLL"],
+["CLL","70M, painless nodes, splenomegaly, WBC 88 with small mature lymphocytes and smudge cells. CD5+, CD19+, CD23+, weak sIg.","CD5+ CD23+ with smudge cells in an older adult.","HAIRY CELL LEUKEMIA","WALDENSTRÖM MACROGLOBULINEMIA","T-LGL LEUKEMIA"],
+["HAIRY CELL LEUKEMIA","36M, huge spleen, no nodes, pancytopenia, dry tap. TRAP+, CD11c/CD25/CD103, BRAF V600E.","Dry tap, TRAP+ and CD25/CD103 with no lymphadenopathy.","CLL","WALDENSTRÖM MACROGLOBULINEMIA","CML"],
+["T-LGL LEUKEMIA","24F, mouth ulcers, bruising, small-joint pain. ANC 1.1, RF+, large granular lymphocytes CD3+/CD8+/CD57+, clonal TCR, STAT3 mutation.","Clonal CD8+ CD57+ LGLs with RA and neutropenia.","SÉZARY SYNDROME","ATLL","INFECTIOUS MONONUCLEOSIS"],
+["SÉZARY SYNDROME","68M, 8 months of red, itchy, peeling skin over >80% BSA. Cerebriform cells >1,000/µL, CD4+ with loss of CD7 and CD26.","Erythroderma plus circulating CD4+ cells with CD7/CD26 loss.","ATLL","T-LGL LEUKEMIA","CLL"],
+["ATLL","71F, nodes, skin plaques, flower cells, calcium 12.8, LDH 1,250. HTLV-1+, CD4+ CD25+ with loss of CD5 and CD7.","HTLV-1, flower cells and hypercalcemia.","SÉZARY SYNDROME","T-LGL LEUKEMIA","HODGKIN LYMPHOMA"],
+["PLASMA CELL LEUKEMIA","58M, Hgb 5.1, lytic lesions in femur and ribs, monoclonal band. 24% circulating CD138+ plasma cells, marrow 80% plasma cells.","Myeloma features plus plasma cells in the blood.","MULTIPLE MYELOMA","AL AMYLOIDOSIS","WALDENSTRÖM MACROGLOBULINEMIA"],
+["BURKITT LYMPHOMA","25M with HIV, massive hepatomegaly and epigastric mass. Starry sky, t(8;14) MYC/IGH, Ki-67 >90%, EBV+, LDH 925.","Starry sky, t(8;14) and Ki-67 >90%.","HODGKIN LYMPHOMA","COMPOSITE LYMPHOMA","B-ALL"],
+["HODGKIN LYMPHOMA","50M, fever, 30-lb weight loss, retroperitoneal nodes. Large cells CD15+, CD30+, CD45−, CD20−, weak PAX5, EBER+.","Reed-Sternberg cells CD15+/CD30+/CD45−.","BURKITT LYMPHOMA","COMPOSITE LYMPHOMA","INFECTIOUS MONONUCLEOSIS"],
+["COMPOSITE LYMPHOMA","74F, fever, diffuse nodes, splenomegaly. Flow shows CD19+/CD20+ B cells and CD4+ TFH cells. Node: EBV+ DLBCL and nodal TFH lymphoma, DAT negative.","Two clones in one node: EBV+ DLBCL plus nodal TFH lymphoma.","HODGKIN LYMPHOMA","BURKITT LYMPHOMA","SÉZARY SYNDROME"],
+["INFECTIOUS MONONUCLEOSIS","22M, 10 days fever, sore throat, exudative tonsils, posterior cervical nodes, palatal petechiae. >10% Downey cells, Monospot+, EBNA negative.","Young adult with pharyngitis, atypical lymphs and VCA-IgM+, EBNA−.","ATLL","HODGKIN LYMPHOMA","B-ALL"],
+["MULTIPLE MYELOMA","63F, back pain, confusion, polyuria. Rouleaux, ESR >120, creatinine 8.3, kappa FLC 870, lytic lesions, marrow plasma cells ≥10%.","CRAB features with monoclonal light chains.","AL AMYLOIDOSIS","WALDENSTRÖM MACROGLOBULINEMIA","PLASMA CELL LEUKEMIA"],
+["AL AMYLOIDOSIS","66M, foamy urine, edema, neuropathy. Macroglossia, periorbital purpura, high lambda FLC, fat pad Congo red apple-green birefringence.","Congo red apple-green birefringence with macroglossia.","MULTIPLE MYELOMA","WALDENSTRÖM MACROGLOBULINEMIA","PLASMA CELL LEUKEMIA"],
+["WALDENSTRÖM MACROGLOBULINEMIA","68M, blurred vision, epistaxis, neuropathy. Sausage-link retinal veins, viscosity 4.8 cP, IgM spike, B cells CD5− CD10− CD23−.","IgM spike with hyperviscosity and no lytic lesions.","MULTIPLE MYELOMA","CLL","AL AMYLOIDOSIS"],
+["GAUCHER DISEASE TYPE 1","4M, bruising, spleen 10 cm, liver 4 cm. Gaucher cells, high chitotriosidase, low beta-glucocerebrosidase, GBA mutation, NO neuro signs.","Gaucher cells with organomegaly and no neurologic disease.","NIEMANN-PICK TYPE C","MPS VI","CHEDIAK-HIGASHI SYNDROME"],
+["NIEMANN-PICK TYPE C","9F, clumsiness, school decline. Vertical supranuclear gaze palsy, ataxia, sea-blue histiocytes, filipin abnormal, sphingomyelinase NORMAL, NPC1.","Gaze palsy plus ataxia and abnormal filipin staining.","GAUCHER DISEASE TYPE 1","MPS VI","MAY-HEGGLIN ANOMALY"],
+["MPS VI","7M, short stature, coarse face, macrocephaly. Neutrophils with azurophilic granules and clear halos (Alder-Reilly), high urine GAGs, ARSB deficiency, normal neutrophil function.","Coarse face with halo granules and urine GAGs.","CHEDIAK-HIGASHI SYNDROME","GAUCHER DISEASE TYPE 1","NIEMANN-PICK TYPE C"],
+["X-LINKED SCID","Male infant, thrush, chronic diarrhea, failure to thrive, no thymic shadow, low TREC, absent T cells, parents first cousins, hemizygous IL2RG.","Absent T cells and thymus in an infant, IL2RG mutation.","BRUTON AGAMMAGLOBULINEMIA","DIGEORGE SYNDROME","WISKOTT-ALDRICH SYNDROME"],
+["BRUTON AGAMMAGLOBULINEMIA","27M, lifelong pyogenic infections, no tonsils, absent isohemagglutinins, maternal uncle died of sepsis. CD19+ B cells <1%, all Igs absent, T cells normal, BTK.","No B cells and no Ig but normal T cells.","X-LINKED SCID","DIGEORGE SYNDROME","HYPER-IGE SYNDROME"],
+["DIGEORGE SYNDROME","3-week-old with seizure, murmur, dysmorphic face. Calcium 6.1, low PTH, absent thymus, conotruncal defect, 22q11.2 deletion.","Low calcium plus heart defect plus absent thymus.","X-LINKED SCID","BRUTON AGAMMAGLOBULINEMIA","WISKOTT-ALDRICH SYNDROME"],
+["WISKOTT-ALDRICH SYNDROME","2M, bloody diarrhea, petechiae, eczema, pneumonia, maternal uncle affected. Platelets 28, LOW MPV, high IgA/IgE, low IgM, WAS mutation.","Small platelets with eczema and infections.","MAY-HEGGLIN ANOMALY","HYPER-IGE SYNDROME","X-LINKED SCID"],
+["CGD","6M, liver and lung abscesses, granulomas. Staph aureus, Serratia, Burkholderia (catalase-positive). Reduced NBT, abnormal DHR, CYBB.","Catalase-positive infections with abnormal NBT/DHR.","HYPER-IGE SYNDROME","LAZY LEUKOCYTE SYNDROME","CHEDIAK-HIGASHI SYNDROME"],
+["HYPER-IGE SYNDROME","5F, eczema, skin abscesses, coarse face, retained primary teeth. IgE >2000, eosinophils 800, low Th17, STAT3 loss of function.","IgE >2000 with retained baby teeth and staph abscesses.","CGD","WISKOTT-ALDRICH SYNDROME","X-LINKED SCID"],
+["CHEDIAK-HIGASHI SYNDROME","Child with partial albinism, silvery hair, giant granules in all leukocytes, abnormal platelet aggregation. Fever, ferritin 2,500 and hemophagocytosis.","Albinism plus giant granules, LYST; HLH = accelerated phase.","MPS VI","CGD","MAY-HEGGLIN ANOMALY"],
+["PELGER-HUËT ANOMALY","Healthy person, incidental finding. >80% bilobed pince-nez neutrophils, mother has same, LBR mutation, normal function.","Benign inherited LBR defect (vs acquired pseudo-Pelger).","CHEDIAK-HIGASHI SYNDROME","MAY-HEGGLIN ANOMALY","MPS VI"],
+["MAY-HEGGLIN ANOMALY","28F, lifelong bruising, no infections. Platelets 85, MPV 14, giant platelets, Döhle-like inclusions, MYH9, normal aggregation.","Giant platelets plus Döhle-like bodies, MYH9.","WISKOTT-ALDRICH SYNDROME","PELGER-HUËT ANOMALY","GAUCHER DISEASE TYPE 1"],
+["SCN8","35M, recurrent infections, diarrhea, short stature, flared ribs. ANC <500 with maturation arrest, low lipase, fecal fat up, SRP54 mutation.","Neutropenia plus pancreatic insufficiency, SRP54.","LAZY LEUKOCYTE SYNDROME","CGD","DIGEORGE SYNDROME"],
+["LAZY LEUKOCYTE SYNDROME","6-month-old, eye inflammation, fever. 0% neutrophils, normal marrow, chemotaxis index 22 (vs 75), no response to epinephrine.","Normal marrow with poor chemotaxis and failed mobilization.","SCN8","CGD","CHEDIAK-HIGASHI SYNDROME"]
+];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let Q,i,sc,miss;
+const $=id=>document.getElementById(id);
+function start(){Q=sh(D);i=0;sc=0;miss=[];show()}
+function show(){
+ if(i>=Q.length)return end();
+ const q=Q[i];$('p').style.width=(i/Q.length*100)+'%';
+ $('n').textContent='Question '+(i+1)+' of '+Q.length;$('s').textContent='Score: '+sc;
+ const opts=sh([q[0],q[3],q[4],q[5]]);
+ $('c').innerHTML='<p class="q"></p><div id="o"></div><div id="f"></div>';
+ $('c').querySelector('.q').textContent=q[1]+' Which diagnosis?';
+ opts.forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(b,t,q);$('o').appendChild(b)});
+}
+function pick(b,t,q){
+ const ok=t===q[0];
+ document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===q[0])x.classList.add('ok')});
+ if(ok)sc++;else{b.classList.add('no');miss.push(q[0])}
+ $('s').textContent='Score: '+sc;
+ $('f').innerHTML='<div class="why"></div><button class="btn" id="nx"></button>';
+ $('f').querySelector('.why').textContent=(ok?'Correct. ':'Answer: '+q[0]+'. ')+q[2];
+ $('nx').textContent=i+1<Q.length?'Next':'See results';
+ $('nx').onclick=()=>{i++;show()};
+}
+function end(){
+ $('p').style.width='100%';$('n').textContent='Done';
+ const m=[...new Set(miss)];
+ $('c').innerHTML='<div class="big">'+sc+' / '+Q.length+'</div>'+(m.length?'<b>Review these:</b><ul>'+m.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>Perfect score!</p>')+'<button class="btn" id="r">Try again (reshuffled)</button>';
+ $('r').onclick=start;
+}
+start();
+</script></body></html>
